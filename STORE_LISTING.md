@@ -10,7 +10,7 @@ Muse Side Chat Highlighter
 
 ## Summary (max 132 characters)
 
-Shows which Muse side chat you are in: a big banner in the chat column, a matching highlight in the chat list, and the name in the tab title.
+Shows which Muse side chat you are in: a big banner in the chat column, a matching highlight in the list, and the name in the tab.
 
 ## Detailed description
 

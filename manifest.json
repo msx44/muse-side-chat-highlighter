@@ -11,10 +11,10 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "Shows the current side chat's name in a big banner at the top of the Muse main chat column, and highlights the selected chat in the list with the same color.",
+  "description": "Shows which Muse side chat you are in: a big banner in the chat column, a matching highlight in the list, and the name in the tab.",
   "manifest_version": 3,
   "name": "Muse Side Chat Highlighter",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",
