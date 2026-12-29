@@ -1,0 +1,1 @@
+{"content_scripts":[{"js":["content.js"],"matches":["*://muse.ai/*","*://*.muse.ai/*"],"run_at":"document_idle"}],"description":"Shows the current side chat's name in a big banner at the top of the Muse main chat column, and highlights the selected chat in the list with the same color.","manifest_version":3,"name":"Muse Side Chat Highlighter","version":"0.7.0"}
