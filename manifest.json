@@ -14,7 +14,7 @@
   "description": "Shows which Muse side chat you are in: a big banner in the chat column, a matching highlight in the list, and the name in the tab.",
   "manifest_version": 3,
   "name": "Muse Side Chat Highlighter",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",

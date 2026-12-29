@@ -107,6 +107,15 @@ function nameFromRow(row) {
 // 現在行の印が一瞬消えると検出が null に戻り、帯が「取得中」に
 // ちらつくため。タブタイトルに名前が残り続けるのがその証拠だった）。
 function detectChatName() {
+  // 戦略-1（v0.12で追加）：ツールバーのチャット切替ボタン。
+  // サイドカラムを閉じると一覧の現在行がDOMから消えて検出が空振りするが、
+  // このボタンはカラムの開閉に関係なく常駐し、配下の span[title] に
+  // 現在のチャット名（正式名）を持つ（2026-12-29 本人のDevToolsで確認）。
+  const trigger = document.querySelector(
+    '[data-testid="hatch-chat-switcher-trigger"]'
+  );
+  const fromTrigger = nameFromRow(trigger);
+  if (fromTrigger) return { name: fromTrigger, prio: 3 };
   // 戦略0（v0.5で追加）：現在行をドキュメント全体から直接探す。
   // 一覧パネルはアニメーション用の複製が存在しうるため、パネル先頭の
   // querySelector が複製側を掴むと現在行に辿り着けない。行の目印は
