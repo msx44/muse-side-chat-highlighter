@@ -56,9 +56,15 @@ function firstLineText(el) {
   return line ? line.slice(0, 80) : null;
 }
 
+let titlePrefix = ''; // 自分がタイトルに付けた接頭辞（剥がすときに使う）
+
 function cleanTitle(raw) {
   if (!raw) return null;
-  let t = raw.replace(/^【[^】]*】\s*/, '').trim();
+  let t = raw;
+  if (titlePrefix && t.startsWith(titlePrefix)) {
+    t = t.slice(titlePrefix.length);
+  }
+  t = t.replace(/^【[^】]*】\s*/, '').trim();
   t = t.replace(/\s*[|｜\-–—]\s*Muse\s*$/i, '').trim();
   if (!t || /^muse$/i.test(t)) return null;
   // 「チャット — ○○」はMuse名入りの汎用タイトルなのでチャット名として採用しない
@@ -296,6 +302,7 @@ function ensureBanner() {
   const detected = detectChatName();
   // 取れた名前は手放さない。同等以上の確かさで別名が取れたときだけ更新する
   // （チャットの改名に追随するため）。検出が null に戻っても表示は維持する。
+  let nameChanged = false;
   if (
     detected &&
     detected.name !== currentName &&
@@ -303,12 +310,14 @@ function ensureBanner() {
   ) {
     currentName = detected.name;
     currentPrio = detected.prio;
-    updateTabTitle(detected.name);
+    nameChanged = true;
   }
   const kind = detectKind(currentName);
+  if (nameChanged && kind !== 'main') updateTabTitle(currentName);
   updateRowHighlight(currentName, kind);
   // メインチャットでは帯を出さない（v0.7、本人の指示）
   if (kind === 'main') {
+    restoreDefaultTitle();
     const existing = document.getElementById(BANNER_ID);
     if (existing) existing.remove();
     return;
@@ -331,11 +340,20 @@ function ensureBanner() {
 function updateTabTitle(name) {
   if (!name) return;
   const base = cleanTitle(document.title) || 'Muse';
-  const next = `【${name}】 ${base}`;
+  titlePrefix = `${name} | `;
+  const next = `${titlePrefix}${base}`;
   if (document.title !== next) {
     lastTitle = next;
     document.title = next;
   }
+}
+
+function restoreDefaultTitle() {
+  if (titlePrefix && document.title.startsWith(titlePrefix)) {
+    document.title = document.title.slice(titlePrefix.length) || 'Muse';
+    lastTitle = document.title;
+  }
+  titlePrefix = '';
 }
 
 // ---------- 監視 ----------
@@ -368,7 +386,12 @@ const observer = new MutationObserver((mutations) => {
     currentName = null;
     currentPrio = 0;
   }
-  if (document.title !== lastTitle && lastTitle && currentName) {
+  if (
+    document.title !== lastTitle &&
+    lastTitle &&
+    currentName &&
+    detectKind(currentName) !== 'main'
+  ) {
     updateTabTitle(currentName);
   }
   scheduleUpdate();

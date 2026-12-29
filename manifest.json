@@ -1,1 +1,24 @@
-{"content_scripts":[{"js":["content.js"],"matches":["*://muse.ai/*","*://*.muse.ai/*"],"run_at":"document_idle"}],"description":"Shows the current side chat's name in a big banner at the top of the Muse main chat column, and highlights the selected chat in the list with the same color.","manifest_version":3,"name":"Muse Side Chat Highlighter","version":"0.7.0"}
+{
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "*://muse.ai/*",
+        "*://*.muse.ai/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Shows the current side chat's name in a big banner at the top of the Muse main chat column, and highlights the selected chat in the list with the same color.",
+  "manifest_version": 3,
+  "name": "Muse Side Chat Highlighter",
+  "version": "0.8.0",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
